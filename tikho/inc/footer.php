@@ -16,7 +16,6 @@
       <h4>Бренд</h4>
       <a href="<?= e(base_url()) ?>/about.php">О нас</a>
       <a href="<?= e(base_url()) ?>/contacts.php">Контакты</a>
-      <a href="<?= e(base_url()) ?>/admin/">Панель администратора</a>
     </div>
     <div>
       <h4>Связь</h4>

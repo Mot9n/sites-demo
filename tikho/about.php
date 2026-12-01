@@ -21,7 +21,7 @@ require __DIR__ . '/inc/header.php';
     </div>
     <div class="rev">
       <div class="detail__img" style="aspect-ratio:4/5">
-        <img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=900&q=80&auto=format&fit=crop" alt="">
+        <img src="uploads/hero.svg" alt="">
       </div>
     </div>
   </div>

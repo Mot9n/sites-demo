@@ -10,7 +10,7 @@ require __DIR__ . '/inc/header.php';
 ?>
 <section class="hero" style="border-bottom:1px solid var(--line)">
   <div class="hero__bg" aria-hidden="true">
-    <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1600&q=80&auto=format&fit=crop" alt="">
+    <img src="uploads/hero.svg" alt="">
     <span class="plan"></span>
   </div>
   <div class="wrap">
@@ -101,7 +101,7 @@ require __DIR__ . '/inc/header.php';
 <section style="border-bottom:0">
   <div class="wrap agent">
     <div class="agent__ph">
-      <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1000&q=80&auto=format&fit=crop" alt="">
+      <img src="uploads/agent.svg" alt="">
     </div>
     <div class="rev">
       <p class="eyebrow">Ваш агент</p>

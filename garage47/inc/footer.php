@@ -17,7 +17,6 @@
       <?php foreach (cfg('nav') as [$href, $label]): ?>
         <a href="<?= e(base_url()) ?>/<?= e($href) ?>"><?= e($label) ?></a>
       <?php endforeach; ?>
-      <a href="<?= e(base_url()) ?>/admin/">Панель администратора</a>
     </div>
   </div>
   <div class="wrap fbot">

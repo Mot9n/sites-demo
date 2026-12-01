@@ -34,7 +34,7 @@ require __DIR__ . '/inc/header.php';
       <?php if ($s['photo']): ?>
         <img src="<?= e(base_url()) ?>/uploads/<?= e($s['photo']) ?>" alt="<?= e($s['title']) ?>">
       <?php else: ?>
-        <img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?w=1000&q=80&auto=format&fit=crop" alt="">
+        <img src="<?= e(base_url()) ?>/uploads/hero.svg" alt="">
       <?php endif; ?>
     </div>
     <div>

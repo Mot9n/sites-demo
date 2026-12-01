@@ -18,7 +18,7 @@ require __DIR__ . '/inc/header.php';
     <div class="hero__meta"><span>Лён · хлопок · шерсть</span><span>Пошив в России</span><span>Доставка 2–5 дней</span></div>
   </div>
   <div class="hero__img">
-    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1200&q=80&auto=format&fit=crop" alt="">
+    <img src="uploads/hero.svg" alt="">
     <span class="ss" aria-hidden="true">SS/26</span>
     <span class="vert">Lookbook</span>
   </div>

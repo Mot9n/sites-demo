@@ -27,7 +27,7 @@ require __DIR__ . '/inc/header.php';
     </div>
   </div>
   <div class="hero__r">
-    <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=1400&q=80&auto=format&fit=crop" alt="">
+    <img src="uploads/hero.svg" alt="">
     <span class="giant" aria-hidden="true">47</span>
   </div>
 </section>

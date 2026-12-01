@@ -16,7 +16,6 @@
       <h4>Агентство</h4>
       <a href="<?= e(base_url()) ?>/objects.php">Объекты</a>
       <a href="<?= e(base_url()) ?>/about.php">О нас</a>
-      <a href="<?= e(base_url()) ?>/admin/">Панель администратора</a>
     </div>
   </div>
   <div class="wrap fbot">
