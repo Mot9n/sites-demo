@@ -1,1 +1,6 @@
-_probe/
+_probe*/
+data/*.sqlite
+data/*.sqlite-*
+uploads/*
+!uploads/.gitignore
+*.log
