@@ -9,7 +9,7 @@ $stats = [
     'Объектов в базе' => (int)$pdo->query('SELECT COUNT(*) FROM ' . cfg('entity'))->fetchColumn(),
     'Опубликовано'    => (int)$pdo->query('SELECT COUNT(*) FROM ' . cfg('entity') . ' WHERE published = 1')->fetchColumn(),
     'Новых заявок'    => (int)$pdo->query("SELECT COUNT(*) FROM leads WHERE status = 'new'")->fetchColumn(),
-    'Заявок за 7 дней' => (int)$pdo->query("SELECT COUNT(*) FROM leads WHERE created_at > datetime('now','-7 days')")->fetchColumn(),
+    'Заявок за 7 дней' => (int)$pdo->query('SELECT COUNT(*) FROM leads WHERE created_at > ' . $pdo->quote(date('Y-m-d H:i:s', time() - 7 * 86400)))->fetchColumn(),
 ];
 $leads = $pdo->query('SELECT * FROM leads ORDER BY id DESC LIMIT 6')->fetchAll();
 $lastlogs = $pdo->query('SELECT * FROM logs ORDER BY id DESC LIMIT 8')->fetchAll();

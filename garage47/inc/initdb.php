@@ -1,46 +1,51 @@
 <?php
-/* Первичная инициализация БД и демо-контента. */
+/* Схема БД, совместимая с SQLite и MySQL, + демо-контент.
+   $driver приходит из inc/db.php. */
 
-$pdo->exec('CREATE TABLE IF NOT EXISTS users (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    login TEXT NOT NULL UNIQUE,
-    pass_hash TEXT NOT NULL,
-    created_at TEXT NOT NULL
-)');
+$driver = $driver ?? 'sqlite';
+$AI  = $driver === 'mysql' ? 'INT NOT NULL AUTO_INCREMENT PRIMARY KEY' : 'INTEGER PRIMARY KEY AUTOINCREMENT';
+$ENG = $driver === 'mysql' ? ' ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci' : '';
 
-$pdo->exec('CREATE TABLE IF NOT EXISTS services (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    title TEXT NOT NULL,
-    summary TEXT NOT NULL DEFAULT "",
-    body TEXT NOT NULL DEFAULT "",
-    price TEXT NOT NULL DEFAULT "",
-    duration TEXT NOT NULL DEFAULT "",
-    photo TEXT,
-    sort INTEGER NOT NULL DEFAULT 100,
-    published INTEGER NOT NULL DEFAULT 1,
-    created_at TEXT NOT NULL
-)');
+$pdo->exec("CREATE TABLE IF NOT EXISTS users (
+    id $AI,
+    login VARCHAR(64) NOT NULL UNIQUE,
+    pass_hash VARCHAR(255) NOT NULL,
+    created_at VARCHAR(19) NOT NULL
+)$ENG");
 
-$pdo->exec('CREATE TABLE IF NOT EXISTS leads (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    name TEXT NOT NULL,
-    phone TEXT NOT NULL,
-    message TEXT NOT NULL DEFAULT "",
-    slot TEXT NOT NULL DEFAULT "",
-    service TEXT NOT NULL DEFAULT "",
-    status TEXT NOT NULL DEFAULT "new",
-    ip_hash TEXT NOT NULL DEFAULT "",
-    created_at TEXT NOT NULL
-)');
+$pdo->exec("CREATE TABLE IF NOT EXISTS services (
+    id $AI,
+    title VARCHAR(255) NOT NULL,
+    summary VARCHAR(255) NOT NULL DEFAULT '',
+    body TEXT NOT NULL,
+    price VARCHAR(64) NOT NULL DEFAULT '',
+    duration VARCHAR(64) NOT NULL DEFAULT '',
+    photo VARCHAR(255) NULL,
+    sort INT NOT NULL DEFAULT 100,
+    published TINYINT NOT NULL DEFAULT 1,
+    created_at VARCHAR(19) NOT NULL
+)$ENG");
 
-$pdo->exec('CREATE TABLE IF NOT EXISTS logs (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    level TEXT NOT NULL,
-    actor TEXT,
-    action TEXT NOT NULL,
-    ip TEXT NOT NULL,
-    created_at TEXT NOT NULL
-)');
+$pdo->exec("CREATE TABLE IF NOT EXISTS leads (
+    id $AI,
+    name VARCHAR(128) NOT NULL,
+    phone VARCHAR(32) NOT NULL,
+    message TEXT NOT NULL,
+    slot VARCHAR(64) NOT NULL DEFAULT '',
+    service VARCHAR(128) NOT NULL DEFAULT '',
+    status VARCHAR(16) NOT NULL DEFAULT 'new',
+    ip_hash CHAR(64) NOT NULL DEFAULT '',
+    created_at VARCHAR(19) NOT NULL
+)$ENG");
+
+$pdo->exec("CREATE TABLE IF NOT EXISTS logs (
+    id $AI,
+    level VARCHAR(16) NOT NULL,
+    actor VARCHAR(64) NULL,
+    action VARCHAR(255) NOT NULL,
+    ip VARCHAR(45) NOT NULL,
+    created_at VARCHAR(19) NOT NULL
+)$ENG");
 
 $st = $pdo->prepare('INSERT INTO users (login, pass_hash, created_at) VALUES (?,?,?)');
 $st->execute([cfg('admin_user'), password_hash(cfg('admin_pass'), PASSWORD_DEFAULT), date('Y-m-d H:i:s')]);

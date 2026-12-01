@@ -8,6 +8,15 @@ return [
     'email'       => 'hello@kvadrat.estate',
     'address'     => 'Екатеринбург, ул. Хохрякова, 10, офис 402',
     'hours'       => 'Пн–Пт 10:00–20:00 · Сб 11:00–16:00',
+
+    'db_driver'   => 'sqlite',   // 'sqlite' или 'mysql'
+    'mysql'       => [
+        'host' => 'localhost',
+        'port' => 3306,
+        'db'   => '',
+        'user' => '',
+        'pass' => '',
+    ],
     'admin_user'  => 'admin',
     'admin_pass'  => 'kvadrat-admin-2026',
     'entity'      => 'objects',

@@ -8,6 +8,15 @@ return [
     'email'       => 'hi@tikho.store',
     'address'     => 'Санкт-Петербург, ул. Мастеров, 8',
     'hours'       => 'Пн–Сб 12:00–20:00 · Вс — выходной',
+
+    'db_driver'   => 'sqlite',   // 'sqlite' или 'mysql'
+    'mysql'       => [
+        'host' => 'localhost',
+        'port' => 3306,
+        'db'   => '',
+        'user' => '',
+        'pass' => '',
+    ],
     'admin_user'  => 'admin',
     'admin_pass'  => 'tikho-admin-2026',
     'entity'      => 'products',

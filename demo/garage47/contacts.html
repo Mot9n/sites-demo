@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Запись в сервис — ГАРАЖ 47</title>
+<meta name="description" content="Автосервис в Екатеринбурге: диагностика, ТО, кузовной ремонт, электрика. Фиксированные цены, гарантия 24 месяца.">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230a0a0b'/><text x='16' y='23' font-family='Arial' font-size='15' font-weight='bold' fill='%23d9ff3c' text-anchor='middle'>47</text></svg>">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="p-contacts">
+<a class="skip" href="#main">К содержимому</a>
+<header class="top">
+  <a class="logo" href="index.html"><b>ГАРАЖ</b>47 <span>автосервис · Екатеринбург</span></a>
+  <nav class="nav" aria-label="Разделы">
+          <a href="index.html">Главная</a>
+          <a href="services.html">Услуги</a>
+          <a href="about.html">О сервисе</a>
+          <a href="contacts.html" aria-current="page">Контакты</a>
+      </nav>
+  <a class="tel" href="tel:73432884747">+7 343 288-47-47</a>
+  <a class="btn btn--sm" href="contacts.html">Записаться</a>
+  <button class="burger" aria-label="Меню" aria-expanded="false" data-menu>≡</button>
+</header>
+<main id="main">
+<div class="phead">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Хлебные крошки"><a href="index.html">Главная</a> / Контакты</nav>
+    <h1>Записаться<br>в бокс</h1>
+    <p>Выберите окно — мастер перезвонит в течение 15 минут и подтвердит. Или звоните сразу: +7 343 288-47-47.</p>
+  </div>
+</div>
+<section style="border-bottom:0">
+  <div class="wrap split">
+    <div class="contacts-info rev">
+      <div><b>Адрес</b>Екатеринбург, ул. Малышева, 145</div>
+      <div><b>Часы</b>Пн–Пт 9:00–20:00 · Сб 10:00–18:00 · Вс — выходной</div>
+      <div><b>Телефон</b><a href="tel:73432884747">+7 343 288-47-47</a></div>
+      <div><b>Почта</b><a href="mailto:box@garazh47.ru">box@garazh47.ru</a></div>
+      <div><b>Что взять с собой</b>Свидетельство о регистрации и сервисную книжку, если есть.</div>
+    </div>
+    <form class="panel rev" method="post" action="contacts.html" data-ajax>
+      <input type="hidden" name="_csrf" value="cda0b21bdcc5febd52433cb2dcb8e4f3">      <div class="field"><label for="name">Имя</label>
+        <input id="name" name="name" autocomplete="name" required value=""></div>
+      <div class="field"><label for="phone">Телефон</label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel" required placeholder="+7 ___ ___-__-__" value=""></div>
+      <div class="field"><label for="service">Услуга</label>
+        <select id="service" name="service">
+                      <option value="1">Компьютерная диагностика</option>
+                      <option value="2">Плановое ТО</option>
+                      <option value="3">Кузовной ремонт</option>
+                      <option value="4">Электрика</option>
+                      <option value="5">Шиномонтаж и развал</option>
+                  </select></div>
+      <div class="field"><label>Свободное окно</label>
+        <div class="slots" data-slots role="group" aria-label="Время">
+          <button type="button" class="slot" aria-pressed="false">Сегодня 15:30</button>
+          <button type="button" class="slot" aria-pressed="false">Сегодня 17:00</button>
+          <button type="button" class="slot" aria-pressed="false">Завтра 09:00</button>
+          <button type="button" class="slot" aria-pressed="false">Завтра 11:30</button>
+        </div>
+        <input type="hidden" name="slot" id="slot">
+      </div>
+      <div class="field"><label for="message">Что случилось</label>
+        <textarea id="message" name="message" placeholder="Стук в подвеске на неровностях, началось вчера"></textarea>
+        <span class="err" role="alert"></span></div>
+      <button class="btn" type="submit" style="width:100%">Отправить заявку</button>
+      <p class="note">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>
+      <div class="msg" id="formMsg"></div>
+    </form>
+  </div>
+</section>
+</main>
+<footer class="pg">
+  <div class="wrap fgrid">
+    <div>
+      <p class="fbig">Есть <em>стук?</em><br>Приезжайте.</p>
+      <p>Екатеринбург, ул. Малышева, 145</p>
+      <p>Пн–Пт 9:00–20:00 · Сб 10:00–18:00 · Вс — выходной</p>
+    </div>
+    <div>
+      <h4>Связаться</h4>
+      <a href="tel:73432884747">+7 343 288-47-47</a>
+      <a href="mailto:box@garazh47.ru">box@garazh47.ru</a>
+      <a href="contacts.html">Запись онлайн</a>
+    </div>
+    <div>
+      <h4>Разделы</h4>
+              <a href="index.html">Главная</a>
+              <a href="services.html">Услуги</a>
+              <a href="about.html">О сервисе</a>
+              <a href="contacts.html">Контакты</a>
+          </div>
+  </div>
+  <div class="wrap fbot">
+    <span>© 2026 ГАРАЖ 47 · демонстрационный сайт</span>
+    <span>Сделано на PHP · SQLite</span>
+  </div>
+</footer>
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>

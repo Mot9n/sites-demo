@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Связаться с агентством — КВАДРАТ</title>
+<meta name="description" content="КВАДРАТ — агентство недвижимости в Екатеринбурге. Проверка объекта, ипотека, сделка под ключ.">
+<meta name="theme-color" content="#0f241d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230f241d'/><rect x='9' y='9' width='14' height='14' fill='none' stroke='%23c9a86a' stroke-width='2'/></svg>">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="p-contacts">
+<a class="skip" href="#main">К содержимому</a>
+<header class="top">
+  <a class="logo" href="index.html"><i></i>КВАДРАТ</a>
+  <nav class="nav" aria-label="Разделы">
+          <a href="index.html">Главная</a>
+          <a href="objects.html">Объекты</a>
+          <a href="about.html">О нас</a>
+          <a href="contacts.html" aria-current="page">Контакты</a>
+      </nav>
+  <a class="tel" href="tel:73432121212">+7 343 212-12-12</a>
+  <a class="btn btn--line btn--sm" href="contacts.html">Подобрать квартиру</a>
+  <button class="burger" aria-label="Меню" aria-expanded="false" data-menu>≡</button>
+</header>
+<main id="main">
+<div class="phead">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Хлебные крошки"><a href="index.html">Главная</a> / Контакты</nav>
+    <h1>Бриф<br>и показ</h1>
+    <p>Расскажите, что ищете: район, бюджет, сроки. Перезвоним в течение 15 минут в рабочее время.</p>
+  </div>
+</div>
+<section style="border-bottom:0">
+  <div class="wrap split">
+    <div class="contact-list rev">
+      <div><b>Офис</b>Екатеринбург, ул. Хохрякова, 10, офис 402</div>
+      <div><b>Часы</b>Пн–Пт 10:00–20:00 · Сб 11:00–16:00</div>
+      <div><b>Телефон</b><a href="tel:73432121212">+7 343 212-12-12</a></div>
+      <div><b>Почта</b><a href="mailto:hello@kvadrat.estate">hello@kvadrat.estate</a></div>
+      <div><b>Документы</b>Агентство работает по договору, деньги проходят через аккредитив банка.</div>
+    </div>
+    <form class="panel rev" method="post" action="contacts.html" data-ajax>
+      <input type="hidden" name="_csrf" value="cfa45be2bc8205e867e9049999e72bc0">      <div class="field"><label for="name">Имя</label><input id="name" name="name" required value=""></div>
+      <div class="field"><label for="phone">Телефон</label><input id="phone" name="phone" type="tel" required value="" placeholder="+7 ___ ___-__-__"></div>
+      <div class="field"><label for="object">Объект</label>
+        <select id="object" name="object">
+          <option value="">Подберите под меня</option>
+                      <option value="2 комнаты · 68 м²">2 комнаты · 68 м² — Академический, ул. Краснолесья</option>
+                      <option value="3 комнаты · 84 м²">3 комнаты · 84 м² — Центр, ул. Гоголя</option>
+                      <option value="Дом · 164 м²">Дом · 164 м² — Верхняя Пышма, КП «Сосны»</option>
+                      <option value="1 комната · 41 м²">1 комната · 41 м² — Ботанический, ул. Крестинского</option>
+                      <option value="Апартаменты · 55 м²">Апартаменты · 55 м² — ВИЗ, ул. Татищева</option>
+                  </select></div>
+      <div class="field"><label for="message">Что важно</label><textarea id="message" name="message" placeholder="Бюджет до 15 млн, центр, ипотека"></textarea>
+        <span class="err" role="alert"></span></div>
+      <button class="btn" type="submit" style="width:100%">Отправить заявку</button>
+      <p class="note">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>
+      <div class="msg" id="formMsg"></div>
+    </form>
+  </div>
+</section>
+</main>
+<footer class="pg">
+  <div class="wrap fgrid">
+    <div>
+      <p class="fbig">КВАДРАТ</p>
+      <p>Екатеринбург, ул. Хохрякова, 10, офис 402</p>
+      <p>Пн–Пт 10:00–20:00 · Сб 11:00–16:00</p>
+    </div>
+    <div>
+      <h4>Связаться</h4>
+      <a href="tel:73432121212">+7 343 212-12-12</a>
+      <a href="mailto:hello@kvadrat.estate">hello@kvadrat.estate</a>
+      <a href="#">Telegram</a>
+    </div>
+    <div>
+      <h4>Агентство</h4>
+      <a href="objects.html">Объекты</a>
+      <a href="about.html">О нас</a>
+    </div>
+  </div>
+  <div class="wrap fbot">
+    <span>© 2026 КВАДРАТ · демонстрационный сайт</span>
+    <span>Сделано на PHP · SQLite</span>
+  </div>
+</footer>
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>

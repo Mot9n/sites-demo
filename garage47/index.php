@@ -3,7 +3,7 @@ require __DIR__ . '/inc/bootstrap.php';
 $page_title = 'Автосервис в Екатеринбурге — ремонт без сюрпризов';
 
 $services = $pdo->query('SELECT * FROM services WHERE published = 1 ORDER BY sort, id')->fetchAll();
-$leads_today = (int)$pdo->query("SELECT COUNT(*) FROM leads WHERE date(created_at) = date('now')")->fetchColumn();
+$leads_today = (int)$pdo->query('SELECT COUNT(*) FROM leads WHERE created_at LIKE ' . $pdo->quote(date('Y-m-d') . '%'))->fetchColumn();
 
 require __DIR__ . '/inc/head.php';
 require __DIR__ . '/inc/header.php';

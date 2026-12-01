@@ -4,3 +4,4 @@ data/*.sqlite-*
 uploads/*
 !uploads/.gitignore
 *.log
+_dist/

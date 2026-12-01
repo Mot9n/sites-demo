@@ -8,6 +8,15 @@ return [
     'email'       => 'box@garazh47.ru',
     'address'     => 'Екатеринбург, ул. Малышева, 145',
     'hours'       => 'Пн–Пт 9:00–20:00 · Сб 10:00–18:00 · Вс — выходной',
+
+    'db_driver'   => 'sqlite',   // 'sqlite' или 'mysql'
+    'mysql'       => [
+        'host' => 'localhost',
+        'port' => 3306,
+        'db'   => '',
+        'user' => '',
+        'pass' => '',
+    ],
     'admin_user'  => 'admin',
     'admin_pass'  => 'garage47admin',
     'entity'      => 'services',
