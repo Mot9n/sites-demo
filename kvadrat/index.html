@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>КВАДРАТ — агентство недвижимости в Екатеринбурге</title>
+<meta name="description" content="КВАДРАТ — подбор квартир и домов в Екатеринбурге. Юридическая проверка, ипотека, сделка под ключ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --forest:#0f241d;
+    --forest-2:#163026;
+    --cream:#efe9dd;
+    --cream-2:#e3dbcb;
+    --brass:#c9a86a;
+    --brass-deep:#a88a4e;
+    --ink:#12241d;
+    --muted:#8ea298;
+    --line:rgba(239,233,221,.16);
+    --serif:"Fraunces",Georgia,serif;
+    --sans:"Manrope","Segoe UI",Arial,sans-serif;
+    --pad:clamp(18px,4.6vw,64px);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--forest);color:var(--cream);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  ::selection{background:var(--brass);color:#12241d}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.02;margin:0;letter-spacing:-.015em}
+  em{font-style:italic;color:var(--brass)}
+  .wrap{width:min(1320px,100%);margin-inline:auto;padding-inline:var(--pad)}
+  .eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--brass)}
+
+  .top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:clamp(14px,3vw,38px);
+    padding:16px var(--pad);background:color-mix(in srgb,var(--forest) 90%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .logo{display:flex;align-items:center;gap:11px;font-family:var(--serif);font-size:21px;letter-spacing:.14em;text-transform:uppercase}
+  .logo i{width:15px;height:15px;border:1.5px solid var(--brass);display:block}
+  .nav{margin-left:auto;display:flex;gap:clamp(12px,2.2vw,30px);font-size:12.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+  .nav a:hover,.nav a:focus-visible{color:var(--brass)}
+  .tel{font-size:14.5px;white-space:nowrap;letter-spacing:.03em}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border:1px solid var(--brass);
+    background:var(--brass);color:#12241d;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;cursor:pointer;transition:.2s}
+  .btn:hover,.btn:focus-visible{background:transparent;color:var(--brass)}
+  .btn--line{background:transparent;color:var(--cream);border-color:var(--line)}
+  .btn--line:hover{border-color:var(--brass);color:var(--brass)}
+  .burger{display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--line);background:none;color:var(--cream);font-size:17px}
+
+  /* hero */
+  .hero{position:relative;padding:clamp(40px,7vw,100px) 0 clamp(90px,10vw,150px);border-bottom:1px solid var(--line);overflow:hidden}
+  .hero__bg{position:absolute;inset:0;background:linear-gradient(120deg,#1c3a2c,#0d1f19 60%,#122b22);z-index:-2}
+  .hero__bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:luminosity;opacity:.5}
+  .hero__bg::after{content:"";position:absolute;inset:0;background:radial-gradient(90% 70% at 20% 20%,rgba(201,168,106,.18),transparent 60%)}
+  .hero__bg::before{content:"";position:absolute;inset:0;z-index:1;opacity:.5;
+    background-image:linear-gradient(rgba(239,233,221,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(239,233,221,.09) 1px,transparent 1px);
+    background-size:74px 74px;mask-image:linear-gradient(120deg,#000 10%,transparent 70%)}
+  .hero__bg .plan{position:absolute;right:4vw;top:8%;z-index:1;width:min(30vw,340px);aspect-ratio:1;border:1px solid rgba(201,168,106,.45)}
+  .hero__bg .plan::before,.hero__bg .plan::after{content:"";position:absolute;background:rgba(201,168,106,.45)}
+  .hero__bg .plan::before{left:38%;top:0;bottom:0;width:1px}
+  .hero__bg .plan::after{left:0;right:0;top:62%;height:1px}
+  .hero h1{font-size:clamp(42px,7.4vw,104px);max-width:17ch;font-weight:300}
+  .hero p{max-width:44ch;color:#dce5df;margin:22px 0 0;font-size:clamp(15px,1.4vw,17px)}
+
+  .search{position:relative;margin-top:clamp(28px,4vw,44px);background:var(--cream);color:var(--ink);padding:clamp(16px,2vw,22px);display:grid;
+    grid-template-columns:1.3fr 1fr 1fr 1fr auto;gap:12px;align-items:end;max-width:1080px}
+  .sf{display:grid;gap:6px}
+  .sf label{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#5f6f66}
+  .sf select,.sf input{min-height:54px;border:1px solid rgba(18,36,29,.22);background:#fff;color:var(--ink);padding:0 14px;font:400 16px var(--sans)}
+  .sf select:focus,.sf input:focus{outline:2px solid var(--brass);outline-offset:1px}
+
+  .trust{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:20px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#b8c6be}
+  .trust span{display:flex;align-items:center;gap:8px}
+  .trust span::before{content:"";width:5px;height:5px;background:var(--brass);transform:rotate(45deg)}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:clamp(28px,4vw,46px) 0 24px}
+  .tab{min-height:44px;padding:0 18px;border:1px solid var(--line);background:none;color:var(--cream);border-radius:999px;
+    font:500 13px var(--sans);cursor:pointer;transition:.18s}
+  .tab:hover{border-color:var(--brass)}
+  .tab[aria-pressed="true"]{background:var(--brass);color:#12241d;border-color:var(--brass)}
+
+  section{padding:clamp(56px,8vw,110px) 0;border-bottom:1px solid var(--line)}
+  .head{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,48px)}
+  .head h2{font-size:clamp(32px,5vw,64px);font-weight:300;max-width:18ch}
+  .head p{max-width:36ch;margin:0;color:var(--muted);font-size:14.5px}
+
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,26px)}
+  .obj{border:1px solid var(--line);background:var(--forest-2);display:flex;flex-direction:column;transition:.25s}
+  .obj:hover{border-color:rgba(201,168,106,.55);transform:translateY(-3px)}
+  .obj__ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:linear-gradient(160deg,#25463a,#12241d)}
+  .obj__ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:luminosity;opacity:.9;transition:transform .6s}
+  .obj:hover .obj__ph img{transform:scale(1.05)}
+  .obj__ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(10,20,15,.7))}
+  .obj__tag{position:absolute;z-index:2;left:12px;top:12px;background:var(--brass);color:#12241d;font-size:10.5px;letter-spacing:.14em;
+    text-transform:uppercase;padding:5px 9px;font-weight:600}
+  .obj__body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px}
+  .obj h3{font-size:22px;font-weight:400}
+  .obj .where{font-size:13.5px;color:var(--muted)}
+  .specs{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:#b9c6bf;margin-top:6px}
+  .specs span{display:flex;align-items:center;gap:6px}
+  .specs span::before{content:"";width:4px;height:4px;background:var(--brass);border-radius:50%}
+  .obj__foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+  .money{font-family:var(--serif);font-size:23px;color:var(--cream)}
+  .money small{display:block;font-family:var(--sans);font-size:11.5px;color:var(--muted);letter-spacing:.06em;margin-top:2px}
+  .obj__go{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass)}
+
+  /* calc */
+  .calc{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,5vw,70px);align-items:center;background:var(--cream);color:var(--ink);
+    padding:clamp(26px,4vw,52px);margin-top:10px}
+  .calc h2{font-size:clamp(28px,3.6vw,44px);color:var(--ink)}
+  .calc p{color:#4a5b52;margin:12px 0 0;font-size:14.5px;max-width:34ch}
+  .calc label{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#4a5b52;margin:20px 0 8px}
+  .calc input[type=range]{width:100%;accent-color:var(--brass-deep)}
+  .calc .out{display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid rgba(18,36,29,.2);margin-top:22px;padding-top:16px}
+  .calc .sum{font-family:var(--serif);font-size:clamp(28px,3.4vw,40px);color:var(--ink)}
+  .calc .sum small{font-family:var(--sans);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#4a5b52;display:block}
+
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2.6vw,34px);counter-reset:s}
+  .step{border-top:1px solid var(--brass);padding-top:16px}
+  .step::before{counter-increment:s;content:"0" counter(s);font-family:var(--serif);color:var(--brass);font-size:14px;letter-spacing:.16em}
+  .step h3{font-size:19px;margin:10px 0 8px}
+  .step p{margin:0;color:var(--muted);font-size:14px}
+
+  /* agent */
+  .agent{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(26px,5vw,64px);align-items:center}
+  .agent__ph{position:relative;aspect-ratio:5/6;background:linear-gradient(160deg,#26473a,#12241d);overflow:hidden}
+  .agent__ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:luminosity;opacity:.85}
+  .agent h2{font-size:clamp(30px,4.4vw,54px);font-weight:300}
+  .agent blockquote{margin:22px 0;padding-left:22px;border-left:1px solid var(--brass);font-family:var(--serif);font-size:clamp(18px,2vw,23px);line-height:1.35;color:#dfe6e1}
+  .agent .sign{font-size:13px;color:var(--muted);letter-spacing:.06em}
+
+  footer.pg{padding:clamp(40px,6vw,70px) 0 24px;background:#0b1c16}
+  .fgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:30px}
+  .fgrid h4{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0 0 12px;font-weight:500}
+  .fgrid a,.fgrid p{display:block;font-size:14.5px;color:#c3cec8;margin:0 0 8px}
+  .fgrid a:hover{color:var(--brass)}
+  .fbig{font-family:var(--serif);font-size:clamp(24px,3vw,34px);color:var(--cream);margin:0 0 12px;line-height:1.1}
+  .fbot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:34px;padding-top:16px;font-size:12px;color:#7d8d85}
+
+  @media (max-width:1000px){
+    .nav{display:none}.burger{display:block}.top .btn{display:none}
+    .search{grid-template-columns:1fr 1fr}
+    .cards,.steps,.agent,.calc,.fgrid{grid-template-columns:1fr}
+    .cards{gap:18px}
+    .agent__ph{aspect-ratio:16/11}
+  }
+  @media (max-width:560px){ .search{grid-template-columns:1fr} }
+  @media (prefers-reduced-motion:reduce){ .obj,.obj__ph img{transition:none} }
+  :focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="logo" href="#top"><i></i>Квадрат</a>
+  <nav class="nav" aria-label="Разделы">
+    <a href="#objects">Объекты</a>
+    <a href="#how">Как работаем</a>
+    <a href="#calc">Ипотека</a>
+    <a href="#agent">Агент</a>
+    <a href="#contacts">Контакты</a>
+  </nav>
+  <a class="tel" href="tel:+73432121212">+7 343 212-12-12</a>
+  <a class="btn btn--line" href="#contacts">Подобрать квартиру</a>
+  <button class="burger" aria-label="Меню">≡</button>
+</header>
+
+<main id="top">
+  <section class="hero" style="border-bottom:1px solid var(--line)">
+    <div class="hero__bg" aria-hidden="true">
+      <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1600&q=80&auto=format&fit=crop" alt="">
+    </div>
+    <div class="wrap">
+      <p class="eyebrow">Екатеринбург · 214 объектов в базе</p>
+      <h1>Квартира, <em>в которой</em> хочется жить</h1>
+      <p>Проверяем историю объекта, собственников и обременения до показа. Сделку ведём под ключ — от брони до ключей.</p>
+
+      <form class="search" id="search">
+        <div class="sf"><label for="dist">Район</label>
+          <select id="dist"><option>Любой</option><option>Центр</option><option>Академический</option><option>Ботанический</option><option>Уралмаш</option><option>ВИЗ</option></select></div>
+        <div class="sf"><label for="type">Тип</label>
+          <select id="type"><option>Квартира</option><option>Апартаменты</option><option>Дом</option><option>Таунхаус</option></select></div>
+        <div class="sf"><label for="rooms">Комнат</label>
+          <select id="rooms"><option>Любое</option><option>1</option><option>2</option><option>3</option><option>4+</option></select></div>
+        <div class="sf"><label for="budget">Бюджет, ₽</label>
+          <select id="budget"><option>до 8 млн</option><option>8–15 млн</option><option>15–25 млн</option><option>от 25 млн</option></select></div>
+        <button class="btn" type="submit">Показать</button>
+      </form>
+      <div class="trust">
+        <span>11 лет на рынке</span><span>Юрист в каждой сделке</span><span>4,9 на Яндекс.Картах</span><span>Проверка ЕГРН до показа</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="objects">
+    <div class="wrap">
+      <div class="head">
+        <h2>Подборка недели</h2>
+        <p>Пять объектов, которые прошли проверку и не висят в базе дольше месяца.</p>
+      </div>
+      <div class="tabs" role="group" aria-label="Фильтр объектов">
+        <button class="tab" aria-pressed="true" data-f="all">Все</button>
+        <button class="tab" aria-pressed="false" data-f="flat">Квартиры</button>
+        <button class="tab" aria-pressed="false" data-f="house">Дома</button>
+        <button class="tab" aria-pressed="false" data-f="new">Новостройки</button>
+      </div>
+      <div class="cards" id="cards">
+        <article class="obj" data-k="flat new">
+          <div class="obj__ph"><span class="obj__tag">новостройка</span>
+            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80&auto=format&fit=crop" alt="Кухня-гостиная в новой квартире">
+          </div>
+          <div class="obj__body">
+            <h3>2 комнаты · 68 м²</h3><span class="where">Академический, ул. Краснолесья</span>
+            <div class="specs"><span>7/25 этаж</span><span>сдача 2026</span><span>панорама</span></div>
+            <div class="obj__foot"><span class="money">12 400 000 ₽<small>≈ 94 700 ₽ / мес в ипотеку</small></span><span class="obj__go">Показ →</span></div>
+          </div>
+        </article>
+        <article class="obj" data-k="flat">
+          <div class="obj__ph">
+            <img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=800&q=80&auto=format&fit=crop" alt="Светлая гостиная">
+          </div>
+          <div class="obj__body">
+            <h3>3 комнаты · 84 м²</h3><span class="where">Центр, ул. Гоголя</span>
+            <div class="specs"><span>4/9 этаж</span><span>кирпич</span><span>2 санузла</span></div>
+            <div class="obj__foot"><span class="money">18 900 000 ₽<small>≈ 144 300 ₽ / мес в ипотеку</small></span><span class="obj__go">Показ →</span></div>
+          </div>
+        </article>
+        <article class="obj" data-k="house">
+          <div class="obj__ph"><span class="obj__tag">дом</span>
+            <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&q=80&auto=format&fit=crop" alt="Дом с террасой">
+          </div>
+          <div class="obj__body">
+            <h3>Дом · 164 м²</h3><span class="where">Верхняя Пышма, КП «Сосны»</span>
+            <div class="specs"><span>6 соток</span><span>2 этажа</span><span>гараж</span></div>
+            <div class="obj__foot"><span class="money">21 500 000 ₽<small>≈ 164 100 ₽ / мес в ипотеку</small></span><span class="obj__go">Показ →</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="calc" style="border-bottom:0">
+    <div class="wrap" style="padding-inline:0">
+      <div class="calc">
+        <div>
+          <p class="eyebrow" style="color:var(--brass-deep)">Ипотека</p>
+          <h2>Посчитайте платёж<br>без визита в банк</h2>
+          <p>Ставка по семейной ипотеке — от 4,6%. Расчёт предварительный, точные условия подберём с брокером.</p>
+        </div>
+        <div>
+          <label for="cost">Стоимость <span id="costOut">12 000 000 ₽</span></label>
+          <input id="cost" type="range" min="4000000" max="40000000" step="500000" value="12000000">
+          <label for="years">Срок <span id="yearsOut">20 лет</span></label>
+          <input id="years" type="range" min="5" max="30" step="1" value="20">
+          <div class="out"><span class="sum" id="monthly">61 300 ₽<small>в месяц</small></span><span style="font-size:12px;color:#4a5b52;max-width:16ch">первый взнос 20% · ставка 4,6%</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="head"><h2>Как проходит сделка</h2><p>Четыре шага, ни один из которых не оставляет вас с бумагами один на один.</p></div>
+      <div class="steps">
+        <div class="step"><h3>Бриф</h3><p>30 минут по телефону: бюджет, район, сроки, ипотека.</p></div>
+        <div class="step"><h3>Проверка</h3><p>Выписка ЕГРН, история переходов прав, долги и обременения.</p></div>
+        <div class="step"><h3>Показы</h3><p>Возим сами, по 4–6 объектов за день вместо десятков вкладок.</p></div>
+        <div class="step"><h3>Сделка</h3><p>ДКП, аккредитив, банк, ключи. Юрист едет с вами.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="agent">
+    <div class="wrap agent">
+      <div class="agent__ph">
+        <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1000&q=80&auto=format&fit=crop" alt="Агент агентства КВАДРАТ">
+      </div>
+      <div>
+        <p class="eyebrow">Ваш агент</p>
+        <h2>Мария Логинова</h2>
+        <blockquote>«Хорошая квартира — та, где вы будете спать спокойно. Поэтому половину своей работы я трачу на проверку, а не на показы».</blockquote>
+        <p class="sign">9 лет в недвижимости · 137 сделок · специализация — центр и новостройки</p>
+        <a class="btn" href="#contacts" style="margin-top:20px">Записаться на бриф</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pg" id="contacts">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <p class="fbig">КВАДРАТ</p>
+        <p>Екатеринбург, ул. Хохрякова, 10, офис 402</p>
+        <p>Пн–Пт 10:00–20:00 · Сб 11:00–16:00</p>
+      </div>
+      <div><h4>Связаться</h4><a href="tel:+73432121212">+7 343 212-12-12</a><a href="mailto:hello@kvadrat.estate">hello@kvadrat.estate</a><a href="#">Telegram</a></div>
+      <div><h4>Агентство</h4><a href="#objects">Объекты</a><a href="#how">Как работаем</a><a href="#calc">Ипотека</a></div>
+    </div>
+    <div class="fbot"><span>© 2026 КВАДРАТ · агентство недвижимости · ОГРН 1111111111111</span><span>Сделано для демонстрации</span></div>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-pressed', 'false'));
+    t.setAttribute('aria-pressed', 'true');
+    const f = t.dataset.f;
+    document.querySelectorAll('.obj').forEach(o => {
+      o.style.display = (f === 'all' || o.dataset.k.includes(f)) ? '' : 'none';
+    });
+  }));
+  const cost = document.getElementById('cost'), years = document.getElementById('years');
+  const fmt = n => n.toLocaleString('ru-RU') + ' ₽';
+  function calc() {
+    const p = +cost.value, n = +years.value * 12, r = 0.046 / 12;
+    const body = p * 0.8;
+    const pay = body * r / (1 - Math.pow(1 + r, -n));
+    document.getElementById('monthly').firstChild.textContent = fmt(Math.round(pay / 100) * 100) + ' ';
+    document.getElementById('costOut').textContent = fmt(+cost.value);
+    document.getElementById('yearsOut').textContent = years.value + ' лет';
+  }
+  cost.addEventListener('input', calc); years.addEventListener('input', calc); calc();
+  document.getElementById('search').addEventListener('submit', e => {
+    e.preventDefault();
+    document.getElementById('objects').scrollIntoView({ behavior: 'smooth' });
+  });
+</script>
+</body>
+</html>
